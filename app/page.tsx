@@ -65,7 +65,7 @@ export default function Home() {
       <p className="sub" style={{margin:"-12px 0 25px"}}>Your name helps keep the responses together.</p>
       <label className="form-label">Your name</label>
       <input className="name-input" value={name} onChange={e=>setName(e.target.value)} placeholder="What should I call you?"/>
-      <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I understand my answers will be sent to the person who shared this link. I am comfortable answering the questions I choose to answer.</span></label>
+      <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I understand my answers will be sent to the person who shared this link. I understand the personal nature of these questions and am comfortable sharing my responses.</span></label>
       {error && <p className="error">{error}</p>}
       <button className="primary full" disabled={!name.trim() || !consent || sending} onClick={submit}>{sending?"Sending your answers...":"Send my answers"} <Send size={16}/></button>
       <p className="micro">Your answers are shared privately with the person who invited you.</p>
@@ -82,7 +82,7 @@ export default function Home() {
       <div className="orb"><div className="orb-inner"><Sparkles size={27}/></div></div>
       <p className="eyebrow">YOU'VE BEEN INVITED</p>
       <h1>Let's talk about<br/><em>the things unsaid.</em></h1>
-      <p className="sub">There are a few things I'd like us to talk through properly. Start wherever feels comfortable. Some questions are personal, and you are free to skip any question you don't want to answer. I'd appreciate honesty more than a perfect answer.</p>
+      <p className="sub">There are a few things I'd like us to talk through properly. Some questions are personal, so take your time and answer in your own words. I'd appreciate a thoughtful, honest response to each one more than a perfect answer.</p>
       <div className="hero-meta"><span><span className="dot"/> 19 questions</span><span>Take your time</span></div>
       <button className="primary" onClick={() => setStarted(true)}>Let's begin <ArrowRight size={17}/></button>
     </section> : <section className="panel questionnaire">
@@ -90,7 +90,7 @@ export default function Home() {
       <div className="progress"><span style={{width: `${((step+1)/questions.length)*100}%`}}/></div>
       <p className="eyebrow">{current.eyebrow}</p><h2>{current.title}</h2>
       <textarea value={value} onChange={e => update(e.target.value)} placeholder="Take your time. Answer in your own words..." rows={5}/>
-      <div className="step-actions"><button className="ghost" onClick={() => setStep(step+1)}>Skip question</button><button className="primary" onClick={() => setStep(step+1)}>{step===questions.length-1?"Finish":"Continue"} <ArrowRight size={17}/></button></div>
+      <div className="step-actions"><button className="primary" disabled={!value.trim()} onClick={() => setStep(step+1)}>{step===questions.length-1?"Finish":"Continue"} <ArrowRight size={17}/></button></div>
       <p className="micro">No timer. You can go back and review your answers.</p>
     </section>}
     <footer className="footer"><span>MADE WITH A LITTLE CURIOSITY</span><span>✳ &nbsp; 2026</span></footer>
