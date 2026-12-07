@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
-export default function AuthCallback() {
+function CallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [message, setMessage] = useState("Completing secure sign-in...");
@@ -56,4 +56,8 @@ export default function AuthCallback() {
       </section>
     </main>
   );
+}
+
+export default function AuthCallback() {
+  return <Suspense fallback={<main className="shell"><section className="panel login"><p className="sub">Preparing secure sign-in...</p></section></main>}><CallbackContent /></Suspense>;
 }
