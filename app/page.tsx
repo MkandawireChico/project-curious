@@ -5,25 +5,16 @@ import { ArrowLeft, ArrowRight, Check, Sparkles, Send } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 const questions = [
-  { id: "warmup_1", eyebrow: "LET'S START HERE", title: "How would you describe what has been happening between us since May?" },
-  { id: "warmup_2", eyebrow: "A LITTLE MORE HONESTY", title: "Do you feel we've been completely honest with each other?" },
-  { id: "warmup_3", eyebrow: "THINGS LEFT UNSAID", title: "Is there anything about our situation you think we've avoided discussing?" },
-  { id: "warmup_4", eyebrow: "BEFORE WE GO FURTHER", title: "Do you think there are things I should know before we take anything further?" },
-  { id: "q01", eyebrow: "YOUR PAST AND PRESENT", title: "When exactly did you last have sex, and with who?" },
-  { id: "q02", eyebrow: "CLEARING UP THE TIMELINE", title: "Why did you previously tell me the last time you had sex was last year when it was actually in May?" },
-  { id: "q03", eyebrow: "WHERE THINGS STAND", title: "Are you still in any form of relationship or situationship with your ex right now?" },
-  { id: "q04", eyebrow: "UNDERSTANDING THE TIMELINE", title: "When did you and your ex officially break up (exact month and year)?" },
-  { id: "q05", eyebrow: "SINCE MAY", title: "Have you had sex with anyone else between May and now?" },
-  { id: "q06", eyebrow: "SOMETHING DOESN'T MATCH", title: "You previously said you’ve never given a blowjob. Yesterday you said you have. Which one is true?" },
-  { id: "q07", eyebrow: "A FOLLOW-UP", title: "When was the first time you gave a blowjob, and to who?" },
-  { id: "q08", eyebrow: "YOUR HISTORY", title: "How many people have you had sex with in total?" },
-  { id: "q09", eyebrow: "ANOTHER PERSONAL QUESTION", title: "How many people have you given oral sex to?" },
-  { id: "q10", eyebrow: "ABOUT YOUR PREVIOUS RELATIONSHIP", title: "Were you exclusive with your ex the entire time you were together, or were there other people involved?" },
-  { id: "q11", eyebrow: "WHILE WE'VE BEEN TALKING", title: "Have you been on any dates or hooked up with anyone else while we’ve been talking since May?" },
-  { id: "q12", eyebrow: "HONESTY AND TRUST", title: "Why did you feel the need to lie about your sexual history with me?" },
-  { id: "q13", eyebrow: "ANYTHING ELSE I SHOULD KNOW", title: "Is there anything else you’ve told me about your past that isn’t true?" },
-  { id: "q14", eyebrow: "WHERE THINGS STAND NOW", title: "Are you currently sleeping with anyone else?" },
-  { id: "q15", eyebrow: "ONE LAST QUESTION", title: "If I hadn’t asked, would you have continued letting me believe the previous version of your story?" }
+  { id: "q01", eyebrow: "CAREER DAYDREAMS", title: "If money wasn't a concern, what job or career would you happily wake up for every day?" },
+  { id: "q02", eyebrow: "BIG DREAM ENERGY", title: "What's one goal you genuinely want to achieve in the next five years?" },
+  { id: "q03", eyebrow: "A NEW SKILL", title: "If you could master one skill overnight, what would you choose?" },
+  { id: "q04", eyebrow: "THE BUSINESS BOSS", title: "If you had to start a business tomorrow with a small budget, what would you sell?" },
+  { id: "q05", eyebrow: "A LITTLE THROWBACK", title: "What did younger you think you would become, and how close were they?" },
+  { id: "q06", eyebrow: "IMPORTANT RESEARCH", title: "What's a completely useless talent you have, or wish you had?" },
+  { id: "q07", eyebrow: "WORKPLACE RULES", title: "Would you rather have a four-day work week, work from anywhere, or get paid to do your favourite hobby?" },
+  { id: "q08", eyebrow: "MAIN CHARACTER MOMENT", title: "If your life were a comedy series, what would the title be?" },
+  { id: "q09", eyebrow: "UNLIMITED POWER", title: "If you could teleport anywhere for lunch today, where are we going and what's on the menu?" },
+  { id: "q10", eyebrow: "THE MOST IMPORTANT QUESTION", title: "What's one small thing that can turn a bad day into a good one for you?" }
 ];
 
 export default function Home() {
@@ -94,9 +85,9 @@ export default function Home() {
     {!started ? <section className="panel hero">
       <div className="orb"><div className="orb-inner"><Sparkles size={27}/></div></div>
       <p className="eyebrow">YOU'VE BEEN INVITED</p>
-      <h1>Let's talk about<br/><em>the things unsaid.</em></h1>
-      <p className="sub">There are a few things I'd like us to talk through properly. Some questions are personal, so take your time and answer in your own words. I'd appreciate a thoughtful, honest response to each one more than a perfect answer.</p>
-      <div className="hero-meta"><span><span className="dot"/> 19 questions</span><span>Take your time</span></div>
+      <h1>Let's have a little<br/><em>fun with this.</em></h1>
+      <p className="sub">Nothing serious to investigate here. Just ten light questions about dreams, work, random thoughts and the little things that make you smile.</p>
+      <div className="hero-meta"><span><span className="dot"/> 10 questions</span><span>Take your time</span></div>
       <button className="primary" onClick={() => setStarted(true)}>Let's begin <ArrowRight size={17}/></button>
     </section> : <section className="panel questionnaire">
       <div className="progress-head"><button className="back" onClick={() => step === 0 ? setStarted(false) : setStep(step - 1)}><ArrowLeft size={16}/> Back</button><span>{String(step+1).padStart(2,"0")} <i>/</i> {String(questions.length).padStart(2,"0")}</span></div>
