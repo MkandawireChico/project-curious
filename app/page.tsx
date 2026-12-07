@@ -5,13 +5,25 @@ import { ArrowLeft, ArrowRight, Check, Sparkles, Send } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 const questions = [
-  { id: "first_impression", type: "choice", eyebrow: "A LITTLE WARM-UP", title: "When you meet someone new, what usually makes you want to know them better?", options: ["Their sense of humour", "How they think", "Their confidence", "The little things they notice"] },
-  { id: "ideal_evening", type: "choice", eyebrow: "THE SMALL DETAILS", title: "An unexpectedly free evening. What's your kind of plan?", options: ["A good movie and snacks", "A spontaneous little adventure", "Deep conversations that lose track of time", "Peace, music and my own space"] },
-  { id: "communication", type: "choice", eyebrow: "GETTING TO KNOW YOU", title: "What's your favourite way to keep in touch with someone?", options: ["Long calls", "Random texts throughout the day", "Voice notes", "Seeing each other in person"] },
-  { id: "green_flag", type: "choice", eyebrow: "IMPORTANT THINGS", title: "Which quality do you appreciate most in a person?", options: ["Consistency", "Kindness", "A good sense of humour", "Ambition"] },
-  { id: "spontaneous", type: "choice", eyebrow: "A HYPOTHETICAL", title: "You get a surprise day off. What are you most likely to do?", options: ["Go somewhere I've never been", "Catch up with people I love", "Try something I've never done", "Enjoy a quiet day with no plans"] },
-  { id: "your_question", type: "text", eyebrow: "YOUR TURN", title: "What's something people often misunderstand about you?", placeholder: "Tell me in your own words..." },
-  { id: "ask_me", type: "text", eyebrow: "ONE LAST THING", title: "And what would you like to ask me?", placeholder: "No question is too random..." }
+  { id: "warmup_1", eyebrow: "LET'S START HERE", title: "How would you describe what has been happening between us since May?" },
+  { id: "warmup_2", eyebrow: "A LITTLE MORE HONESTY", title: "Do you feel we've been completely honest with each other?" },
+  { id: "warmup_3", eyebrow: "THINGS LEFT UNSAID", title: "Is there anything about our situation you think we've avoided discussing?" },
+  { id: "warmup_4", eyebrow: "BEFORE WE GO FURTHER", title: "Do you think there are things I should know before we take anything further?" },
+  { id: "q01", eyebrow: "YOUR PAST AND PRESENT", title: "When exactly did you last have sex, and with who?" },
+  { id: "q02", eyebrow: "CLEARING UP THE TIMELINE", title: "Why did you previously tell me the last time you had sex was last year when it was actually in May?" },
+  { id: "q03", eyebrow: "WHERE THINGS STAND", title: "Are you still in any form of relationship or situationship with your ex right now?" },
+  { id: "q04", eyebrow: "UNDERSTANDING THE TIMELINE", title: "When did you and your ex officially break up (exact month and year)?" },
+  { id: "q05", eyebrow: "SINCE MAY", title: "Have you had sex with anyone else between May and now?" },
+  { id: "q06", eyebrow: "SOMETHING DOESN'T MATCH", title: "You previously said you’ve never given a blowjob. Yesterday you said you have. Which one is true?" },
+  { id: "q07", eyebrow: "A FOLLOW-UP", title: "When was the first time you gave a blowjob, and to who?" },
+  { id: "q08", eyebrow: "YOUR HISTORY", title: "How many people have you had sex with in total?" },
+  { id: "q09", eyebrow: "ANOTHER PERSONAL QUESTION", title: "How many people have you given oral sex to?" },
+  { id: "q10", eyebrow: "ABOUT YOUR PREVIOUS RELATIONSHIP", title: "Were you exclusive with your ex the entire time you were together, or were there other people involved?" },
+  { id: "q11", eyebrow: "WHILE WE'VE BEEN TALKING", title: "Have you been on any dates or hooked up with anyone else while we’ve been talking since May?" },
+  { id: "q12", eyebrow: "HONESTY AND TRUST", title: "Why did you feel the need to lie about your sexual history with me?" },
+  { id: "q13", eyebrow: "ANYTHING ELSE I SHOULD KNOW", title: "Is there anything else you’ve told me about your past that isn’t true?" },
+  { id: "q14", eyebrow: "WHERE THINGS STAND NOW", title: "Are you currently sleeping with anyone else?" },
+  { id: "q15", eyebrow: "ONE LAST QUESTION", title: "If I hadn’t asked, would you have continued letting me believe the previous version of your story?" }
 ];
 
 export default function Home() {
@@ -35,11 +47,7 @@ export default function Home() {
       setError("The experience isn't connected yet. Please try again later.");
       setSending(false); return;
     }
-    const { error: insertError } = await supabase.from("curious_responses").insert({
-      respondent_name: name.trim(),
-      answers,
-      consent_given: true
-    });
+    const { error: insertError } = await supabase.from("curious_responses").insert({ respondent_name: name.trim(), answers, consent_given: true });
     if (insertError) {
       setError("Something went wrong while sending your answers. Please try again.");
       setSending(false); return;
@@ -57,10 +65,10 @@ export default function Home() {
       <p className="sub" style={{margin:"-12px 0 25px"}}>Your name helps keep the responses together.</p>
       <label className="form-label">Your name</label>
       <input className="name-input" value={name} onChange={e=>setName(e.target.value)} placeholder="What should I call you?"/>
-      <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I understand my answers will be sent to the person who shared this link.</span></label>
+      <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I understand my answers will be sent to the person who shared this link. I am comfortable answering the questions I choose to answer.</span></label>
       {error && <p className="error">{error}</p>}
       <button className="primary full" disabled={!name.trim() || !consent || sending} onClick={submit}>{sending?"Sending your answers...":"Send my answers"} <Send size={16}/></button>
-      <p className="micro">Your answers are shared with the person who invited you.</p>
+      <p className="micro">Your answers are shared privately with the person who invited you.</p>
     </section>
     <footer className="footer"><span>MADE WITH A LITTLE CURIOSITY</span><span>✳ &nbsp; 2026</span></footer>
   </main>;
@@ -69,22 +77,22 @@ export default function Home() {
 
   return <main className="shell">
     <div className="ambient a1"/><div className="ambient a2"/>
-    <header className="topbar"><div className="brand"><span className="brand-mark"><Sparkles size={15}/></span> PROJECT <b>CURIOUS</b></div><span className="top-note">A PRIVATE LITTLE EXPERIMENT</span></header>
+    <header className="topbar"><div className="brand"><span className="brand-mark"><Sparkles size={15}/></span> PROJECT <b>CURIOUS</b></div><span className="top-note">A PRIVATE CONVERSATION</span></header>
     {!started ? <section className="panel hero">
       <div className="orb"><div className="orb-inner"><Sparkles size={27}/></div></div>
       <p className="eyebrow">YOU'VE BEEN INVITED</p>
-      <h1>Some things are<br/>better <em>discovered.</em></h1>
-      <p className="sub">A few questions. A little curiosity. Nothing too serious, unless you make it interesting.</p>
-      <div className="hero-meta"><span><span className="dot"/> 7 thoughtful questions</span><span>About 3 minutes</span></div>
-      <button className="primary" onClick={() => setStarted(true)}>I'm curious <ArrowRight size={17}/></button>
-      <p className="micro">No right answers. No pressure. Just you.</p>
+      <h1>Let's talk about<br/><em>the things unsaid.</em></h1>
+      <p className="sub">There are a few things I'd like us to talk through properly. Start wherever feels comfortable. Some questions are personal, and you are free to skip any question you don't want to answer. I'd appreciate honesty more than a perfect answer.</p>
+      <div className="hero-meta"><span><span className="dot"/> 19 questions</span><span>Take your time</span></div>
+      <button className="primary" onClick={() => setStarted(true)}>Let's begin <ArrowRight size={17}/></button>
+      <p className="micro">Your answers go to the person who shared this link.</p>
     </section> : <section className="panel questionnaire">
       <div className="progress-head"><button className="back" onClick={() => step === 0 ? setStarted(false) : setStep(step - 1)}><ArrowLeft size={16}/> Back</button><span>{String(step+1).padStart(2,"0")} <i>/</i> {String(questions.length).padStart(2,"0")}</span></div>
       <div className="progress"><span style={{width: `${((step+1)/questions.length)*100}%`}}/></div>
       <p className="eyebrow">{current.eyebrow}</p><h2>{current.title}</h2>
-      {current.type === "choice" ? <div className="options">{(current as any).options.map((option:string,i:number) => <button key={option} className={`option ${value===option?"selected":""}`} onClick={() => update(option)}><span className="option-index">0{i+1}</span>{option}<span className="radio">{value===option && <Check size={13}/>}</span></button>)}</div> : <textarea value={value} onChange={e => update(e.target.value)} placeholder={(current as any).placeholder} rows={4}/>}
-      <div className="step-actions"><button className="primary" disabled={!value.trim()} onClick={() => setStep(step+1)}>{step===questions.length-1?"Almost there":"Continue"} <ArrowRight size={17}/></button></div>
-      <p className="micro">Take your time. There's no timer here.</p>
+      <textarea value={value} onChange={e => update(e.target.value)} placeholder="Take your time. Answer in your own words..." rows={5}/>
+      <div className="step-actions"><button className="ghost" onClick={() => setStep(step+1)}>Skip question</button><button className="primary" onClick={() => setStep(step+1)}>{step===questions.length-1?"Finish":"Continue"} <ArrowRight size={17}/></button></div>
+      <p className="micro">No timer. You can go back and review your answers.</p>
     </section>}
     <footer className="footer"><span>MADE WITH A LITTLE CURIOSITY</span><span>✳ &nbsp; 2026</span></footer>
   </main>;
