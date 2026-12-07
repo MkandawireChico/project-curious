@@ -104,7 +104,7 @@ export default function Home() {
       <p className="eyebrow">{current.eyebrow}</p><h2>{current.title}</h2>
       <textarea value={value} onChange={e => update(e.target.value)} placeholder="Take your time. Answer in your own words..." rows={5}/>
       <div className="step-actions"><button className="primary" disabled={!value.trim() || saving} onClick={advance}>{saving?"Saving...":step===questions.length-1?"Finish":"Continue"} <ArrowRight size={17}/></button></div>
-      {error && <p className="error">{error}</p>}<p className="micro">Your response is saved as you move through the questions. You can go back and make changes.</p>
+      {error && <p className="error">{error}</p>}
     </section>}
     <footer className="footer"><span>MADE WITH A LITTLE CURIOSITY</span><span>✳ &nbsp; 2026</span></footer>
   </main>;
