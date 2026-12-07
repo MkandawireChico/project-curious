@@ -51,7 +51,7 @@ export default function Home() {
     const { error: insertError } = await supabase.from("curious_responses").insert({
       id, respondent_name: name.trim(), answers: {}, consent_given: true, draft_token: token
     });
-    if (insertError || !data) {
+    if (insertError) {
       setError("Something went wrong while starting. Please try again.");
       setSending(false); return;
     }
