@@ -34,41 +34,58 @@ export default function Home() {
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
+  const [responseId, setResponseId] = useState<string | null>(null);
+  const [draftToken, setDraftToken] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
   const current = questions[step];
   const value = answers[current?.id] || "";
   const update = (next: string) => setAnswers(prev => ({ ...prev, [current.id]: next }));
 
-  async function submit() {
-    if (!name.trim() || !consent) return;
+  async function begin() {
+    if (!name.trim() || !consent || !supabase) return;
     setSending(true); setError("");
-    if (!supabase) {
-      setError("The experience isn't connected yet. Please try again later.");
+    const token = crypto.randomUUID();
+    const { data, error: insertError } = await supabase.from("curious_responses").insert({
+      respondent_name: name.trim(), answers: {}, consent_given: true, draft_token: token
+    }).select("id").single();
+    if (insertError || !data) {
+      setError("Something went wrong while starting. Please try again.");
       setSending(false); return;
     }
-    const { error: insertError } = await supabase.from("curious_responses").insert({ respondent_name: name.trim(), answers, consent_given: true });
-    if (insertError) {
-      setError("Something went wrong while sending your answers. Please try again.");
-      setSending(false); return;
-    }
-    setDone(true); setSending(false);
+    setResponseId(data.id); setDraftToken(token); setStep(0); setSending(false);
   }
 
-  if (step >= questions.length && !done) return <main className="shell">
+  async function advance() {
+    if (!value.trim() || !responseId || !draftToken || !supabase || saving) return;
+    setSaving(true); setError("");
+    const { data, error: saveError } = await supabase.rpc("save_curious_answer", {
+      p_response_id: responseId, p_draft_token: draftToken,
+      p_question_id: current.id, p_answer: value.trim()
+    });
+    if (saveError || data !== true) {
+      setError("Your answer wasn't saved. Please try again before continuing.");
+      setSaving(false); return;
+    }
+    setSaving(false);
+    if (step === questions.length - 1) setDone(true);
+    else setStep(step + 1);
+  }
+
+  if (started && !responseId && !done) return <main className="shell">
     <div className="ambient a1"/><div className="ambient a2"/>
-    <header className="topbar"><div className="brand"><span className="brand-mark"><Sparkles size={15}/></span> PROJECT <b>CURIOUS</b></div><span className="top-note">ONE LAST STEP</span></header>
+    <header className="topbar"><div className="brand"><span className="brand-mark"><Sparkles size={15}/></span> PROJECT <b>CURIOUS</b></div><span className="top-note">A PRIVATE CONVERSATION</span></header>
     <section className="panel questionnaire">
-      <button className="back" onClick={() => setStep(questions.length-1)}><ArrowLeft size={16}/> Back to last question</button>
-      <p className="eyebrow" style={{marginTop:30}}>BEFORE YOU GO</p>
-      <h2>Who do we have to thank for these answers?</h2>
-      <p className="sub" style={{margin:"-12px 0 25px"}}>Your name helps keep the responses together.</p>
+      <button className="back" onClick={() => setStarted(false)}><ArrowLeft size={16}/> Back</button>
+      <p className="eyebrow" style={{marginTop:30}}>BEFORE WE BEGIN</p>
+      <h2>First, a little introduction.</h2>
+      <p className="sub" style={{margin:"-12px 0 25px"}}>Your name helps keep your responses together.</p>
       <label className="form-label">Your name</label>
       <input className="name-input" value={name} onChange={e=>setName(e.target.value)} placeholder="What should I call you?"/>
-      <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I understand my answers will be sent to the person who shared this link. I understand the personal nature of these questions and am comfortable sharing my responses.</span></label>
+      <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I understand my answers will be sent to the person who shared this link. I am comfortable sharing my responses.</span></label>
       {error && <p className="error">{error}</p>}
-      <button className="primary full" disabled={!name.trim() || !consent || sending} onClick={submit}>{sending?"Sending your answers...":"Send my answers"} <Send size={16}/></button>
-      <p className="micro">Your answers are shared privately with the person who invited you.</p>
+      <button className="primary full" disabled={!name.trim() || !consent || sending} onClick={begin}>{sending?"Getting things ready...":"Continue"} <ArrowRight size={17}/></button>
     </section>
     <footer className="footer"><span>MADE WITH A LITTLE CURIOSITY</span><span>✳ &nbsp; 2026</span></footer>
   </main>;
@@ -90,8 +107,8 @@ export default function Home() {
       <div className="progress"><span style={{width: `${((step+1)/questions.length)*100}%`}}/></div>
       <p className="eyebrow">{current.eyebrow}</p><h2>{current.title}</h2>
       <textarea value={value} onChange={e => update(e.target.value)} placeholder="Take your time. Answer in your own words..." rows={5}/>
-      <div className="step-actions"><button className="primary" disabled={!value.trim()} onClick={() => setStep(step+1)}>{step===questions.length-1?"Finish":"Continue"} <ArrowRight size={17}/></button></div>
-      <p className="micro">No timer. You can go back and review your answers.</p>
+      <div className="step-actions"><button className="primary" disabled={!value.trim() || saving} onClick={advance}>{saving?"Saving...":step===questions.length-1?"Finish":"Continue"} <ArrowRight size={17}/></button></div>
+      {error && <p className="error">{error}</p>}<p className="micro">Your response is saved as you move through the questions. You can go back and make changes.</p>
     </section>}
     <footer className="footer"><span>MADE WITH A LITTLE CURIOSITY</span><span>✳ &nbsp; 2026</span></footer>
   </main>;
