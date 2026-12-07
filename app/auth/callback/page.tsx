@@ -10,56 +10,46 @@ function CallbackContent() {
   const [message, setMessage] = useState("Completing secure sign-in...");
 
   useEffect(() => {
-    if (!supabase) {
-      setMessage("Sign-in configuration is missing. Return to the login page.");
-      return;
-    }
-
-    const authError = searchParams.get("error_description") || searchParams.get("error");
-    if (authError) {
-      setMessage("Google sign-in was not completed. Return to the login page and try again.");
-      return;
-    }
-
     let active = true;
-    let completed = false;
 
-    const finish = () => {
-      if (!active || completed) return;
-      completed = true;
+    async function completeSignIn() {
+      if (!supabase) {
+        setMessage("Sign-in configuration is missing. Return to the login page.");
+        return;
+      }
+
+      const authError = searchParams.get("error_description") || searchParams.get("error");
+      if (authError) {
+        setMessage("Google sign-in was not completed. Return to the login page and try again.");
+        return;
+      }
+
+      const code = searchParams.get("code");
+      if (code) {
+        const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+        if (!active) return;
+        if (error || !data.session) {
+          setMessage("Google returned, but we could not establish your session. Return to sign in and try again.");
+          return;
+        }
+        router.replace("/admin");
+        return;
+      }
+
+      const { data, error } = await supabase.auth.getSession();
+      if (!active) return;
+      if (error || !data.session) {
+        setMessage("The sign-in link is incomplete or expired. Return to sign in and try again.");
+        return;
+      }
       router.replace("/admin");
-    };
+    }
 
-    // Supabase automatically exchanges the OAuth code during client initialization.
-    // Listen for the resulting session instead of exchanging the same code twice.
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session && (event === "SIGNED_IN" || event === "INITIAL_SESSION" || event === "TOKEN_REFRESHED")) {
-        finish();
-      }
+    completeSignIn().catch(() => {
+      if (active) setMessage("We could not complete secure sign-in. Return to sign in and try again.");
     });
 
-    supabase.auth.getSession().then(({ data: { session }, error }) => {
-      if (!active || completed) return;
-      if (session) {
-        finish();
-      } else if (error) {
-        setMessage("We could not verify your Google session. Return to sign in and try again.");
-      }
-    }).catch(() => {
-      if (active) setMessage("We could not verify your Google session. Return to sign in and try again.");
-    });
-
-    const timeout = window.setTimeout(() => {
-      if (active && !completed) {
-        setMessage("Google returned, but Supabase did not establish a session. Please return to sign in and try again.");
-      }
-    }, 12000);
-
-    return () => {
-      active = false;
-      window.clearTimeout(timeout);
-      subscription.unsubscribe();
-    };
+    return () => { active = false; };
   }, [router, searchParams]);
 
   return (
