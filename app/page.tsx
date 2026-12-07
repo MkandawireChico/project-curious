@@ -47,14 +47,15 @@ export default function Home() {
     if (!name.trim() || !consent || !supabase) return;
     setSending(true); setError("");
     const token = crypto.randomUUID();
-    const { data, error: insertError } = await supabase.from("curious_responses").insert({
-      respondent_name: name.trim(), answers: {}, consent_given: true, draft_token: token
-    }).select("id").single();
+    const id = crypto.randomUUID();
+    const { error: insertError } = await supabase.from("curious_responses").insert({
+      id, respondent_name: name.trim(), answers: {}, consent_given: true, draft_token: token
+    });
     if (insertError || !data) {
       setError("Something went wrong while starting. Please try again.");
       setSending(false); return;
     }
-    setResponseId(data.id); setDraftToken(token); setStep(0); setSending(false);
+    setResponseId(id); setDraftToken(token); setStep(0); setSending(false);
   }
 
   async function advance() {
