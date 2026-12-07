@@ -85,7 +85,6 @@ export default function Home() {
       <p className="sub">There are a few things I'd like us to talk through properly. Start wherever feels comfortable. Some questions are personal, and you are free to skip any question you don't want to answer. I'd appreciate honesty more than a perfect answer.</p>
       <div className="hero-meta"><span><span className="dot"/> 19 questions</span><span>Take your time</span></div>
       <button className="primary" onClick={() => setStarted(true)}>Let's begin <ArrowRight size={17}/></button>
-      <p className="micro">Your answers go to the person who shared this link.</p>
     </section> : <section className="panel questionnaire">
       <div className="progress-head"><button className="back" onClick={() => step === 0 ? setStarted(false) : setStep(step - 1)}><ArrowLeft size={16}/> Back</button><span>{String(step+1).padStart(2,"0")} <i>/</i> {String(questions.length).padStart(2,"0")}</span></div>
       <div className="progress"><span style={{width: `${((step+1)/questions.length)*100}%`}}/></div>
