@@ -30,7 +30,6 @@ export default function Home() {
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [responseId, setResponseId] = useState<string | null>(null);
@@ -43,12 +42,12 @@ export default function Home() {
   const update = (next: string) => setAnswers(prev => ({ ...prev, [current.id]: next }));
 
   async function begin() {
-    if (!consent || !supabase) return;
+    if (!supabase) return;
     setSending(true); setError("");
     const token = crypto.randomUUID();
     const id = crypto.randomUUID();
     const { error: insertError } = await supabase.from("curious_responses").insert({
-      id, respondent_name: "Anonymous", answers: {}, consent_given: true, draft_token: token
+      id, respondent_name: "Anonymous", answers: {}, consent_given: false, draft_token: token
     });
     if (insertError) {
       setError("Something went wrong while starting. Please try again.");
@@ -78,12 +77,11 @@ export default function Home() {
     <header className="topbar"><div className="brand"><span className="brand-mark"><Sparkles size={15}/></span> PROJECT <b>CURIOUS</b></div><span className="top-note">A PRIVATE CONVERSATION</span></header>
     <section className="panel questionnaire">
       <button className="back" onClick={() => setStarted(false)}><ArrowLeft size={16}/> Back</button>
-      <p className="eyebrow" style={{marginTop:30}}>BEFORE WE BEGIN</p>
-      <h2>Before we begin.</h2>
-      <p className="sub" style={{margin:"-12px 0 25px"}}>Your responses will be shared privately with the person who invited you.</p>
-      <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>I understand my answers will be sent to the person who shared this link. I am comfortable sharing my responses.</span></label>
+      <p className="eyebrow" style={{marginTop:30}}>LET'S BEGIN</p>
+      <h2>Take your time.</h2>
+      <p className="sub" style={{margin:"-12px 0 25px"}}>Answer each question in your own words.</p>
       {error && <p className="error">{error}</p>}
-      <button className="primary full" disabled={!consent || sending} onClick={begin}>{sending?"Getting things ready...":"Continue"} <ArrowRight size={17}/></button>
+      <button className="primary full" disabled={sending} onClick={begin}>{sending?"Getting things ready...":"Continue"} <ArrowRight size={17}/></button>
     </section>
     <footer className="footer"><span>MADE WITH A LITTLE CURIOSITY</span><span>✳ &nbsp; 2026</span></footer>
   </main>;
