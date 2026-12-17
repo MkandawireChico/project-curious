@@ -26,8 +26,19 @@ const labels: Record<string,string> = {
   q12: "Why did you feel the need to lie about your sexual history with me?",
   q13: "Is there anything else you’ve told me about your past that isn’t true?",
   q14: "Are you currently sleeping with anyone else?",
-  q15: "If I hadn’t asked, would you have continued letting me believe the previous version of your story?"
-};
+  q15: "If I hadn’t asked, would you have continued letting me believe the previous version of your story?",
+  v2_q01: "When exactly did you last have sex, and with who?",
+  v2_q02: "What's your body count?",
+  v2_q03: "Are you still in any form of relationship or situationship with your ex right now?",
+  v2_q04: "When did you and your ex officially break up (exact month and year)?",
+  v2_q05: "Have you had sex with anyone else between May and now?",
+  v2_q06: "How many guys have you given a blowjob to, and when was the last time?",
+  v2_q07: "Was the last person you slept with your ex?",
+  v2_q08: "When was the last time you went on a date with a guy, and when was the last time you kissed someone?",
+  v2_q09: "Is there anything else you've told me about your past that isn't true?",
+  v2_q10: "Are you talking to someone who likes you or sees you as a potential partner besides me?",
+  v2_q11: "Have you ever had raw sex?"
+};;
 
 export default function Admin() {
   const [rows,setRows] = useState<ResponseRow[]>([]); const [loading,setLoading] = useState(true);
