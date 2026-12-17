@@ -27,7 +27,7 @@ const labels: Record<string,string> = {
   q13: "Is there anything else you’ve told me about your past that isn’t true?",
   q14: "Are you currently sleeping with anyone else?",
   q15: "If I hadn’t asked, would you have continued letting me believe the previous version of your story?",
-  v2_q01: "When exactly did you last have sex, and with who?",
+  v2_q01: "When was the last time you had sex, and how recent was it?",
   v2_q02: "What's your body count?",
   v2_q03: "Are you still in any form of relationship or situationship with your ex right now?",
   v2_q04: "When did you and your ex officially break up (exact month and year)?",
