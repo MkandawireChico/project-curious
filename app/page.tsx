@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Sparkles, Send } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 const questions = [
-  { id: "v2_q01", eyebrow: "STARTING WITH THE TIMELINE", title: "When exactly did you last have sex, and with who?" },
+  { id: "v2_q01", eyebrow: "STARTING WITH THE TIMELINE", title: "When was the last time you had sex, and how recent was it?" },
   { id: "v2_q02", eyebrow: "A STRAIGHTFORWARD QUESTION", title: "What's your body count?" },
   { id: "v2_q03", eyebrow: "WHERE THINGS STAND", title: "Are you still in any form of relationship or situationship with your ex right now?" },
   { id: "v2_q04", eyebrow: "THE TIMELINE", title: "When did you and your ex officially break up (exact month and year)?" },
