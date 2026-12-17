@@ -44,13 +44,35 @@ export default function Admin() {
   const [rows,setRows] = useState<ResponseRow[]>([]); const [loading,setLoading] = useState(true);
   const [error,setError] = useState(""); const router = useRouter();
   async function load() {
-    if (!supabase) { setError("Supabase isn't configured."); setLoading(false); return; }
-    const { data:{user} } = await supabase.auth.getUser();
-    if (!user) { router.replace("/login"); return; }
-    const {data,error} = await supabase.from("curious_responses").select("*").order("created_at",{ascending:false});
-    if (error) setError("Unable to load responses. Check your database policies.");
-    else setRows(data || []);
-    setLoading(false);
+    setLoading(true);
+    setError("");
+    try {
+      if (!supabase) {
+        setError("Supabase isn't configured. Please contact the site administrator.");
+        return;
+      }
+      const authResult = await Promise.race([
+        supabase.auth.getUser(),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Authentication timed out. Please sign out and sign in again.")), 15000))
+      ]);
+      if (authResult.error) throw authResult.error;
+      const user = authResult.data.user;
+      if (!user) {
+        router.replace("/login");
+        return;
+      }
+      const responseResult = await Promise.race([
+        supabase.from("curious_responses").select("*").order("created_at", { ascending: false }),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error("The database took too long to respond. Please refresh.")), 20000))
+      ]);
+      if (responseResult.error) throw responseResult.error;
+      setRows(responseResult.data || []);
+    } catch (err) {
+      console.error("Project Curious dashboard load failed:", err);
+      setError(err instanceof Error ? err.message : "Unable to load responses. Please refresh and try again.");
+    } finally {
+      setLoading(false);
+    }
   }
   useEffect(()=>{ load(); },[]);
   async function logout(){ await supabase?.auth.signOut(); router.push("/login"); }
