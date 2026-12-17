@@ -5,16 +5,17 @@ import { ArrowLeft, ArrowRight, Check, Sparkles, Send } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
 const questions = [
-  { id: "q01", eyebrow: "CAREER DAYDREAMS", title: "If money wasn't a concern, what job or career would you happily wake up for every day?" },
-  { id: "q02", eyebrow: "BIG DREAM ENERGY", title: "What's one goal you genuinely want to achieve in the next five years?" },
-  { id: "q03", eyebrow: "A NEW SKILL", title: "If you could master one skill overnight, what would you choose?" },
-  { id: "q04", eyebrow: "THE BUSINESS BOSS", title: "If you had to start a business tomorrow with a small budget, what would you sell?" },
-  { id: "q05", eyebrow: "A LITTLE THROWBACK", title: "What did younger you think you would become, and how close were they?" },
-  { id: "q06", eyebrow: "IMPORTANT RESEARCH", title: "What's a completely useless talent you have, or wish you had?" },
-  { id: "q07", eyebrow: "WORKPLACE RULES", title: "Would you rather have a four-day work week, work from anywhere, or get paid to do your favourite hobby?" },
-  { id: "q08", eyebrow: "MAIN CHARACTER MOMENT", title: "If your life were a comedy series, what would the title be?" },
-  { id: "q09", eyebrow: "UNLIMITED POWER", title: "If you could teleport anywhere for lunch today, where are we going and what's on the menu?" },
-  { id: "q10", eyebrow: "THE MOST IMPORTANT QUESTION", title: "What's one small thing that can turn a bad day into a good one for you?" }
+  { id: "v2_q01", eyebrow: "STARTING WITH THE TIMELINE", title: "When exactly did you last have sex, and with who?" },
+  { id: "v2_q02", eyebrow: "A STRAIGHTFORWARD QUESTION", title: "What's your body count?" },
+  { id: "v2_q03", eyebrow: "WHERE THINGS STAND", title: "Are you still in any form of relationship or situationship with your ex right now?" },
+  { id: "v2_q04", eyebrow: "THE TIMELINE", title: "When did you and your ex officially break up (exact month and year)?" },
+  { id: "v2_q05", eyebrow: "SINCE MAY", title: "Have you had sex with anyone else between May and now?" },
+  { id: "v2_q06", eyebrow: "A FOLLOW-UP", title: "How many guys have you given a blowjob to, and when was the last time?" },
+  { id: "v2_q07", eyebrow: "ABOUT THE LAST PERSON", title: "Was the last person you slept with your ex?" },
+  { id: "v2_q08", eyebrow: "DATES AND FIRST IMPRESSIONS", title: "When was the last time you went on a date with a guy, and when was the last time you kissed someone?" },
+  { id: "v2_q09", eyebrow: "ANYTHING ELSE", title: "Is there anything else you've told me about your past that isn't true?" },
+  { id: "v2_q10", eyebrow: "WHERE THINGS STAND NOW", title: "Are you talking to someone who likes you or sees you as a potential partner besides me?" },
+  { id: "v2_q11", eyebrow: "ONE LAST QUESTION", title: "Have you ever had raw sex?" }
 ];
 
 export default function Home() {
@@ -85,9 +86,9 @@ export default function Home() {
     {!started ? <section className="panel hero">
       <div className="orb"><div className="orb-inner"><Sparkles size={27}/></div></div>
       <p className="eyebrow">YOU'VE BEEN INVITED</p>
-      <h1>Let's have a little<br/><em>fun with this.</em></h1>
-      <p className="sub">Nothing serious to investigate here. Just ten light questions about dreams, work, random thoughts and the little things that make you smile.</p>
-      <div className="hero-meta"><span><span className="dot"/> 10 questions</span><span>Take your time</span></div>
+      <h1>Let's talk<br/><em>openly.</em></h1>
+      <p className="sub">A few personal questions about the past and where things stand. Take your time and answer each one in your own words.</p>
+      <div className="hero-meta"><span><span className="dot"/> 11 questions</span><span>Take your time</span></div>
       <button className="primary" onClick={() => setStarted(true)}>Let's begin <ArrowRight size={17}/></button>
     </section> : <section className="panel questionnaire">
       <div className="progress-head"><button className="back" onClick={() => step === 0 ? setStarted(false) : setStep(step - 1)}><ArrowLeft size={16}/> Back</button><span>{String(step+1).padStart(2,"0")} <i>/</i> {String(questions.length).padStart(2,"0")}</span></div>
